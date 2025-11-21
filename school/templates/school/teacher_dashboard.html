@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Teacher Dashboard — {{ teacher.full_name }}</h2>
+  <p>Subject: {{ teacher.subject }}</p>
+  <p>Total courses offered: <strong>{{ total_courses_offered }}</strong></p>
+
+  <h4>Your Courses</h4>
+  <ul class="list-group">
+    {% for item in courses %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ item.course.code }} — {{ item.course.title }}
+        <span class="badge bg-primary rounded-pill">{{ item.enrolled }} students</span>
+      </li>
+    {% empty %}
+      <li class="list-group-item">You are not teaching any courses yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

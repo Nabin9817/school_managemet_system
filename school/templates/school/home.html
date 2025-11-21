@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="text-center">
+    <h1>Welcome to SchoolApp</h1>
+    <p class="lead">A simple school management system built with Django.</p>
+    <a class="btn btn-primary" href="{% url 'school:course_list' %}">View Courses</a>
+  </div>
+{% endblock %}
